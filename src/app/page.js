@@ -1,65 +1,115 @@
 import Image from "next/image";
+import Link from "next/link";
+import CategorySection from "@/components/home/CategorySection";
+import FeaturedSection from "@/components/home/FeaturedSection";
+
+const brandWords = ["Football", "Goalkeeping", "Uniforms", "Training", "Academy Kits", "Match Ready"];
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.js file.
+    <div className="flex flex-col">
+      {/* ---------- HERO ---------- */}
+      <section className="relative overflow-hidden bg-ink text-white">
+        <div className="absolute inset-0">
+          <Image
+            src="/products/football-hero.jpg"
+            alt=""
+            fill
+            priority
+            sizes="100vw"
+            className="object-cover opacity-40"
+          />
+          <div className="absolute inset-0 bg-linear-to-r from-ink via-ink/85 to-ink/30" />
+          <div className="absolute inset-0 bg-linear-to-t from-ink to-transparent" />
+        </div>
+
+        <div className="relative mx-auto flex min-h-[86vh] max-w-7xl flex-col justify-center px-4 py-24 sm:px-6 lg:px-8">
+          <span className="eyebrow text-pitch">Play like you mean it</span>
+          <h1 className="mt-4 max-w-3xl text-5xl font-extrabold leading-[1.05] tracking-tight sm:text-6xl lg:text-7xl">
+            Gear that keeps up with your{" "}
+            <span className="text-pitch">game.</span>
           </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+          <p className="mt-6 max-w-xl text-lg leading-8 text-white/75">
+            Ali Makers builds premium footballs, goalkeeping gloves, custom kits and
+            training tools for players, keepers and academies. Kit up and go.
           </p>
+
+          <div className="mt-9 flex flex-wrap gap-3">
+            <Link
+              href="/products"
+              className="inline-flex h-12 items-center gap-2 rounded-full bg-pitch px-7 font-semibold text-ink transition-transform hover:scale-[1.03]"
+            >
+              Shop Products
+              <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2.2">
+                <path d="M5 12h14M13 6l6 6-6 6" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
+            </Link>
+            <Link
+              href="/about"
+              className="inline-flex h-12 items-center rounded-full border border-white/25 px-7 font-semibold text-white transition-colors hover:border-white hover:bg-white/10"
+            >
+              Our Story
+            </Link>
+          </div>
+
+          <div className="mt-14 flex flex-wrap gap-x-10 gap-y-4 text-sm">
+            {[
+              ["4", "Categories"],
+              ["20+", "Products"],
+              ["100%", "Player-tested"],
+            ].map(([n, l]) => (
+              <div key={l} className="flex items-baseline gap-2">
+                <span className="text-2xl font-extrabold text-pitch">{n}</span>
+                <span className="text-white/70">{l}</span>
+              </div>
+            ))}
+          </div>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+      </section>
+
+      {/* ---------- BRAND MARQUEE ---------- */}
+      <section className="border-y border-border bg-surface-2 py-4">
+        <div className="flex overflow-hidden">
+          <div className="flex shrink-0 animate-marquee items-center gap-8 pr-8">
+            {[...brandWords, ...brandWords].map((w, i) => (
+              <span key={i} className="flex items-center gap-8 text-lg font-bold uppercase tracking-wide text-muted">
+                {w}
+                <span className="text-pitch">●</span>
+              </span>
+            ))}
+          </div>
         </div>
-      </main>
+      </section>
+
+      {/* ---------- CATEGORIES ---------- */}
+      <CategorySection />
+
+      {/* ---------- FEATURED PRODUCTS ---------- */}
+      <FeaturedSection />
+
+      {/* ---------- CTA ---------- */}
+      <section className="mx-auto w-full max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
+        <div className="relative overflow-hidden rounded-3xl bg-ink px-8 py-16 text-center text-white sm:px-16">
+          <div className="absolute -right-16 -top-16 h-64 w-64 rounded-full bg-pitch/20 blur-3xl" />
+          <div className="absolute -bottom-16 -left-16 h-64 w-64 rounded-full bg-lime/10 blur-3xl" />
+          <div className="relative">
+            <span className="eyebrow text-pitch">Team orders welcome</span>
+            <h2 className="mx-auto mt-3 max-w-2xl text-3xl font-extrabold tracking-tight sm:text-4xl">
+              Kitting out a whole club? Let&apos;s make it happen.
+            </h2>
+            <p className="mx-auto mt-4 max-w-xl text-white/70">
+              Custom uniforms, bulk balls and full training sets at team pricing.
+              Tell us what you need and we&apos;ll sort the rest.
+            </p>
+            <Link
+              href="/contact"
+              className="mt-8 inline-flex h-12 items-center gap-2 rounded-full bg-pitch px-7 font-semibold text-ink transition-transform hover:scale-[1.03]"
+            >
+              Get a team quote
+            </Link>
+          </div>
+        </div>
+      </section>
     </div>
   );
 }
