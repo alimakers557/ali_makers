@@ -31,17 +31,17 @@ export default function AboutPage() {
   return (
     <div>
       {/* hero */}
-      <section className="relative overflow-hidden bg-ink text-white">
+      <section className="relative overflow-hidden bg-background text-foreground">
         <div className="absolute inset-0">
-          <Image src="/products/ball-bag-set.jpg" alt="" fill priority sizes="100vw" className="object-cover opacity-30" />
-          <div className="absolute inset-0 bg-linear-to-t from-ink via-ink/80 to-ink/40" />
+          <Image src="/products/ball-bag-set.jpg" alt="" fill priority sizes="100vw" className="hero-media object-cover" />
+          <div className="absolute inset-0 bg-linear-to-t from-background via-background/80 to-background/40" />
         </div>
         <div className="relative mx-auto max-w-7xl px-4 py-24 sm:px-6 lg:px-8">
           <span className="eyebrow text-pitch">Our story</span>
           <h1 className="mt-4 max-w-3xl text-4xl font-extrabold leading-tight tracking-tight sm:text-6xl">
             Your one-stop shop for all things football.
           </h1>
-          <p className="mt-6 max-w-2xl text-lg text-white/75">
+          <p className="mt-6 max-w-2xl text-lg text-muted">
             We&apos;re dedicated to providing high-quality, customized gear for players
             at all levels — from your first kickabout to match day with the club.
           </p>
@@ -49,7 +49,7 @@ export default function AboutPage() {
             {tags.map((t) => (
               <span
                 key={t}
-                className="rounded-full border border-white/20 bg-white/5 px-3 py-1.5 text-xs font-medium text-white/80"
+                className="rounded-full border border-border bg-surface px-3 py-1.5 text-xs font-medium text-muted"
               >
                 {t}
               </span>
