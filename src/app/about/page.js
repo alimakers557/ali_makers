@@ -3,8 +3,11 @@ import Link from "next/link";
 
 export const metadata = {
   title: "About",
-  description: "The story behind Ali Makers — premium football and sports gear built by players, for players.",
+  description:
+    "Ali Makers is your one-stop shop for all things football — high-quality, customized gear for players at all levels.",
 };
+
+const tags = ["Sport & recreation", "Wholesale & supply shop", "Apparel & clothing"];
 
 const values = [
   {
@@ -36,36 +39,45 @@ export default function AboutPage() {
         <div className="relative mx-auto max-w-7xl px-4 py-24 sm:px-6 lg:px-8">
           <span className="eyebrow text-pitch">Our story</span>
           <h1 className="mt-4 max-w-3xl text-4xl font-extrabold leading-tight tracking-tight sm:text-6xl">
-            Kit forged on the pitch, not in a boardroom.
+            Your one-stop shop for all things football.
           </h1>
           <p className="mt-6 max-w-2xl text-lg text-white/75">
-            Ali Makers started with a simple frustration: great football gear was either
-            too expensive or too flimsy. So we started making our own.
+            We&apos;re dedicated to providing high-quality, customized gear for players
+            at all levels — from your first kickabout to match day with the club.
           </p>
+          <div className="mt-6 flex flex-wrap gap-2">
+            {tags.map((t) => (
+              <span
+                key={t}
+                className="rounded-full border border-white/20 bg-white/5 px-3 py-1.5 text-xs font-medium text-white/80"
+              >
+                {t}
+              </span>
+            ))}
+          </div>
         </div>
       </section>
 
       {/* story */}
       <section className="mx-auto grid max-w-7xl grid-cols-1 gap-12 px-4 py-20 sm:px-6 lg:grid-cols-2 lg:px-8">
         <div>
-          <span className="eyebrow">Where it began</span>
+          <span className="eyebrow">Welcome to Ali Makers</span>
           <h2 className="mt-2 text-3xl font-extrabold tracking-tight">
-            From a single pair of gloves to a full sports range.
+            Gear that fits your game.
           </h2>
           <div className="mt-5 space-y-4 leading-7 text-muted">
             <p>
-              What began as a small workshop producing goalkeeping gloves for a local
-              academy has grown into a full sports-gear brand. Keepers loved the grip,
-              coaches loved the price, and word travelled fast.
+              We offer a wide range of products, including football, GK gloves, bags,
+              socks and other accessories — everything a player or a club needs, all
+              in one place.
             </p>
             <p>
-              Today Ali Makers makes match balls, ball carriers, custom uniforms and a
-              full lineup of training tools — agility ladders, cones, hurdles and kick
-              trainers. The mission hasn&apos;t changed: honest gear that helps you play better.
+              Our focus on customization means you can create gear that fits your
+              style, your preferences, and your level of performance.
             </p>
             <p>
-              Every item on this store is player-tested and built to survive a full
-              season of hard training, not just a photoshoot.
+              Whether you&apos;re looking for advice on selecting the right gear or
+              need help with customization, we&apos;re here for you.
             </p>
           </div>
         </div>

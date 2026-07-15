@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useState } from "react";
 import { useCart } from "@/context/CartContext";
 import { formatPrice } from "@/lib/data";
+import { buildQuotationRequestLink } from "@/lib/whatsapp";
 
 const badgeStyles = {
   "Best Seller": "bg-pitch text-ink",
@@ -56,35 +57,48 @@ export default function ProductCard({ product }) {
         </p>
 
         <div className="mt-4 flex items-center justify-between gap-2">
-          <div className="flex items-baseline gap-1.5">
-            <span className="text-lg font-bold">{formatPrice(product.price)}</span>
-            {product.oldPrice && (
-              <span className="text-sm text-muted line-through">
-                {formatPrice(product.oldPrice)}
-              </span>
-            )}
-          </div>
-          <button
-            onClick={handleAdd}
-            aria-label="Add to cart"
-            className={`inline-flex h-10 w-10 items-center justify-center rounded-full text-sm font-semibold transition-all ${
-              added
-                ? "bg-pitch-dark text-ink"
-                : "bg-foreground text-background hover:bg-pitch hover:text-ink"
-            }`}
-          >
-            {added ? (
-              <svg viewBox="0 0 24 24" className="h-4.5 w-4.5" fill="none" stroke="currentColor" strokeWidth="2.5">
-                <path d="M5 12l5 5L20 6" strokeLinecap="round" strokeLinejoin="round" />
-              </svg>
-            ) : (
-              <svg viewBox="0 0 24 24" className="h-4.5 w-4.5" fill="none" stroke="currentColor" strokeWidth="1.8">
-                <path d="M3 4h2l2.4 12.2a1 1 0 001 .8h9.2a1 1 0 001-.8L21 8H6" strokeLinecap="round" strokeLinejoin="round" />
-                <circle cx="9.5" cy="20" r="1.3" fill="currentColor" stroke="none" />
-                <circle cx="17.5" cy="20" r="1.3" fill="currentColor" stroke="none" />
-              </svg>
-            )}
-          </button>
+          {product.price != null ? (
+            <>
+              <div className="flex items-baseline gap-1.5">
+                <span className="text-lg font-bold">{formatPrice(product.price)}</span>
+                {product.oldPrice && (
+                  <span className="text-sm text-muted line-through">
+                    {formatPrice(product.oldPrice)}
+                  </span>
+                )}
+              </div>
+              <button
+                onClick={handleAdd}
+                aria-label="Add to cart"
+                className={`inline-flex h-10 w-10 items-center justify-center rounded-full text-sm font-semibold transition-all ${
+                  added
+                    ? "bg-pitch-dark text-ink"
+                    : "bg-foreground text-background hover:bg-pitch hover:text-ink"
+                }`}
+              >
+                {added ? (
+                  <svg viewBox="0 0 24 24" className="h-4.5 w-4.5" fill="none" stroke="currentColor" strokeWidth="2.5">
+                    <path d="M5 12l5 5L20 6" strokeLinecap="round" strokeLinejoin="round" />
+                  </svg>
+                ) : (
+                  <svg viewBox="0 0 24 24" className="h-4.5 w-4.5" fill="none" stroke="currentColor" strokeWidth="1.8">
+                    <path d="M3 4h2l2.4 12.2a1 1 0 001 .8h9.2a1 1 0 001-.8L21 8H6" strokeLinecap="round" strokeLinejoin="round" />
+                    <circle cx="9.5" cy="20" r="1.3" fill="currentColor" stroke="none" />
+                    <circle cx="17.5" cy="20" r="1.3" fill="currentColor" stroke="none" />
+                  </svg>
+                )}
+              </button>
+            </>
+          ) : (
+            <a
+              href={buildQuotationRequestLink(product.name)}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex h-10 w-full items-center justify-center gap-2 rounded-full bg-pitch text-sm font-semibold text-ink transition-colors hover:bg-pitch-dark"
+            >
+              Get a quotation
+            </a>
+          )}
         </div>
       </div>
     </div>

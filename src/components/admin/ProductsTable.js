@@ -70,7 +70,15 @@ export default function ProductsTable({ onEdit }) {
                   </div>
                 </td>
                 <td className="px-4 py-3 text-muted">{p.categoryName}</td>
-                <td className="px-4 py-3 font-semibold">{formatPrice(p.price)}</td>
+                <td className="px-4 py-3 font-semibold">
+                  {p.price != null ? (
+                    formatPrice(p.price)
+                  ) : (
+                    <span className="rounded-full bg-pitch/15 px-2 py-0.5 text-xs font-semibold text-pitch">
+                      Quote
+                    </span>
+                  )}
+                </td>
                 <td className="px-4 py-3 text-right">
                   <div className="inline-flex items-center gap-1">
                     <button

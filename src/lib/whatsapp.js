@@ -2,7 +2,7 @@
 // wa.me "click to chat" link that opens WhatsApp with the order pre-filled,
 // which the customer (or an auto-opened tab) sends to the store's number.
 
-export const WHATSAPP_NUMBER = "923417036301"; // 0341 7036301 in international format
+export const WHATSAPP_NUMBER = "923207854911"; // +92 320 7854911
 
 function formatRs(value) {
   return `Rs ${Number(value).toLocaleString("en-PK", { maximumFractionDigits: 0 })}`;
@@ -32,4 +32,12 @@ export function buildOrderMessage({ shipping, items, subtotal, shippingFee, tota
 
 export function buildWhatsAppLink(message, number = WHATSAPP_NUMBER) {
   return `https://wa.me/${number}?text=${encodeURIComponent(message)}`;
+}
+
+export function buildGenericInquiryLink() {
+  return buildWhatsAppLink("Hi Ali Makers! I have a question.");
+}
+
+export function buildQuotationRequestLink(productName) {
+  return buildWhatsAppLink(`Hi Ali Makers! I'd like a quotation for: ${productName}`);
 }

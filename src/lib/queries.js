@@ -15,7 +15,7 @@ function normalizeProduct(row) {
     id: row.id,
     name: row.name,
     description: row.description,
-    price: Number(row.price),
+    price: row.price != null ? Number(row.price) : null,
     oldPrice: row.old_price != null ? Number(row.old_price) : null,
     badge: row.badge,
     category: row.category?.slug,
@@ -206,8 +206,9 @@ export async function createProduct(
       category_id: categoryId,
       name,
       description: description || null,
-      price,
-      old_price: oldPrice || null,
+      price: price ?? null,
+      // an old (discounted-from) price only makes sense when there's a price
+      old_price: price != null ? oldPrice || null : null,
       badge: badge || null,
     })
     .select()
@@ -234,8 +235,8 @@ export async function updateProduct(
       category_id: categoryId,
       name,
       description: description || null,
-      price,
-      old_price: oldPrice || null,
+      price: price ?? null,
+      old_price: price != null ? oldPrice || null : null,
       badge: badge || null,
     })
     .eq("id", id)

@@ -8,6 +8,7 @@ import ProductGallery from "@/components/products/ProductGallery";
 import Grid, { CardSkeleton } from "@/components/Skeleton";
 import { useProduct, useProductsByCategory } from "@/hooks/useCatalog";
 import { formatPrice } from "@/lib/data";
+import { buildQuotationRequestLink } from "@/lib/whatsapp";
 
 export default function ProductContent({ id }) {
   const { data: product, isLoading, isFetched } = useProduct(id);
@@ -77,14 +78,18 @@ export default function ProductContent({ id }) {
             <span className="text-sm text-pitch">In stock</span>
           </div>
 
-          <div className="mt-6 flex items-baseline gap-3">
-            <span className="text-4xl font-extrabold">{formatPrice(product.price)}</span>
-            {product.oldPrice && (
-              <span className="text-xl text-muted line-through">
-                {formatPrice(product.oldPrice)}
-              </span>
-            )}
-          </div>
+          {product.price != null ? (
+            <div className="mt-6 flex items-baseline gap-3">
+              <span className="text-4xl font-extrabold">{formatPrice(product.price)}</span>
+              {product.oldPrice && (
+                <span className="text-xl text-muted line-through">
+                  {formatPrice(product.oldPrice)}
+                </span>
+              )}
+            </div>
+          ) : (
+            <p className="mt-6 text-lg font-semibold text-pitch">Price on request</p>
+          )}
 
           <p className="mt-6 leading-7 text-muted">{product.description}</p>
 
@@ -105,7 +110,21 @@ export default function ProductContent({ id }) {
             ))}
           </ul>
 
-          <AddToCart product={product} />
+          {product.price != null ? (
+            <AddToCart product={product} />
+          ) : (
+            <a
+              href={buildQuotationRequestLink(product.name)}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-8 inline-flex h-12 items-center justify-center gap-2 rounded-full bg-pitch px-6 font-semibold text-ink transition-colors hover:bg-pitch-dark"
+            >
+              <svg viewBox="0 0 24 24" className="h-5 w-5" fill="currentColor" aria-hidden="true">
+                <path d="M12.04 2c-5.5 0-9.96 4.46-9.96 9.96 0 1.76.46 3.47 1.33 4.98L2 22l5.2-1.36a9.9 9.9 0 004.84 1.24h.01c5.5 0 9.96-4.46 9.96-9.96S17.54 2 12.04 2z" />
+              </svg>
+              Get a quotation on WhatsApp
+            </a>
+          )}
         </div>
       </div>
 

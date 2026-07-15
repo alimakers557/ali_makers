@@ -24,14 +24,15 @@ export default function Home() {
         </div>
 
         <div className="relative mx-auto flex min-h-[86vh] max-w-7xl flex-col justify-center px-4 py-24 sm:px-6 lg:px-8">
-          <span className="eyebrow text-pitch">Play like you mean it</span>
+          <span className="eyebrow text-pitch">Your one-stop shop for all things football</span>
           <h1 className="mt-4 max-w-3xl text-5xl font-extrabold leading-[1.05] tracking-tight sm:text-6xl lg:text-7xl">
             Gear that keeps up with your{" "}
             <span className="text-pitch">game.</span>
           </h1>
           <p className="mt-6 max-w-xl text-lg leading-8 text-white/75">
-            Ali Makers builds premium footballs, goalkeeping gloves, custom kits and
-            training tools for players, keepers and academies. Kit up and go.
+            High-quality, customized gear for players at all levels — football,
+            GK gloves, bags, socks and more. Built to fit your style, your
+            preferences, your level of play.
           </p>
 
           <div className="mt-9 flex flex-wrap gap-3">

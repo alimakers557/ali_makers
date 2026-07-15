@@ -51,18 +51,19 @@ export default function ProductForm({ product, onSuccess }) {
     mutationFn: async () => {
       if (!form.categoryId) throw new Error("Please select a category — it's required.");
       if (!form.name.trim()) throw new Error("Product name is required.");
-      if (!form.price || Number(form.price) <= 0) throw new Error("Enter a valid price.");
+      if (form.price.trim() && Number(form.price) < 0) throw new Error("Price can't be negative.");
       if (!isEdit && !files.length) throw new Error("Please add at least one product picture.");
       if (isEdit && existingImages.length === 0 && files.length === 0) {
         throw new Error("A product needs at least one picture.");
       }
 
+      const hasPrice = form.price.trim() !== "";
       const payload = {
         categoryId: form.categoryId,
         name: form.name.trim(),
         description: form.description.trim(),
-        price: Number(form.price),
-        oldPrice: form.oldPrice ? Number(form.oldPrice) : null,
+        price: hasPrice ? Number(form.price) : null,
+        oldPrice: hasPrice && form.oldPrice ? Number(form.oldPrice) : null,
         badge: form.badge || null,
       };
 
@@ -169,11 +170,10 @@ export default function ProductForm({ product, onSuccess }) {
             <input
               value={form.price}
               onChange={update("price")}
-              required
               type="number"
               min="0"
               step="1"
-              placeholder="2999"
+              placeholder="Leave blank for quote"
               className="w-full rounded-xl border border-border bg-surface px-3 py-2.5 text-sm outline-none focus:border-pitch"
             />
           </div>
@@ -182,14 +182,18 @@ export default function ProductForm({ product, onSuccess }) {
             <input
               value={form.oldPrice}
               onChange={update("oldPrice")}
+              disabled={!form.price.trim()}
               type="number"
               min="0"
               step="1"
               placeholder="3999"
-              className="w-full rounded-xl border border-border bg-surface px-3 py-2.5 text-sm outline-none focus:border-pitch"
+              className="w-full rounded-xl border border-border bg-surface px-3 py-2.5 text-sm outline-none focus:border-pitch disabled:opacity-50"
             />
           </div>
         </div>
+        <p className="-mt-2 text-xs text-muted">
+          Leave price blank to show a &quot;Get a quotation&quot; button instead of Add to cart.
+        </p>
 
         <div>
           <label className="mb-1.5 block text-sm font-medium">Badge</label>

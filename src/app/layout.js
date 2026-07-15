@@ -4,6 +4,7 @@ import Providers from "@/components/Providers";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import CartDrawer from "@/components/CartDrawer";
+import FloatingWhatsApp from "@/components/FloatingWhatsApp";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -21,7 +22,18 @@ export const metadata = {
     template: "%s · Ali Makers",
   },
   description:
-    "Premium football gear, goalkeeping gloves, sports uniforms and training equipment from Ali Makers.",
+    "Ali Makers is your one-stop shop for all things football — high-quality, customized gear for players at all levels. Football, GK gloves, bags, socks and more. Sport & recreation, wholesale & supply, apparel & clothing.",
+  icons: {
+    icon: "/logo.jpeg",
+    shortcut: "/logo.jpeg",
+    apple: "/logo.jpeg",
+  },
+  openGraph: {
+    title: "Ali Makers — Football & Sports Gear",
+    description:
+      "Your one-stop shop for all things football — high-quality, customized gear for players at all levels.",
+    images: ["/logo.jpeg"],
+  },
 };
 
 export default function RootLayout({ children }) {
@@ -36,6 +48,7 @@ export default function RootLayout({ children }) {
           <main className="flex-1">{children}</main>
           <Footer />
           <CartDrawer />
+          <FloatingWhatsApp />
         </Providers>
       </body>
     </html>
