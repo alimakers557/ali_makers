@@ -5,8 +5,18 @@
   Modern, dark-first athletic aesthetic for a football / goalkeeping brand.
 */
 
+/*
+  Theme resolution order:
+   1. Explicit choice via the toggle  → [data-theme="light"] / [data-theme="dark"] on <html> (wins)
+   2. No choice yet                    → follows the OS via prefers-color-scheme
+  color-scheme also flips so native UI (scrollbars, <select> menus, number
+  spinners, autofill) matches the active mode.
+*/
+
 :root {
-  /* Base */
+  color-scheme: light;
+
+  /* Light mode */
   --background: #f7f8f5;   /* off-white */
   --surface: #ffffff;
   --surface-2: #f1f3ee;
@@ -14,15 +24,20 @@
   --muted: #5c6660;
   --border: #e3e6df;
 
-  /* Brand */
+  /* Brand (— --ink is the fixed dark-panel colour, constant in both modes) */
   --pitch: #10b981;        /* emerald — primary */
   --pitch-dark: #059669;
   --lime: #84cc16;         /* highlight */
   --ink: #0b0f0d;
+
+  /* Hero backdrop photo: cleaner/airier in light, more dramatic in dark */
+  --hero-image-opacity: 0.28;
 }
 
+/* Dark tokens, shared by system-dark and the explicit dark choice */
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
     --background: #0b0f0d;
     --surface: #12181a;
     --surface-2: #171f1d;
@@ -32,7 +47,22 @@
     --pitch: #22c55e;
     --pitch-dark: #16a34a;
     --lime: #bef264;
+    --hero-image-opacity: 0.42;
   }
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --background: #0b0f0d;
+  --surface: #12181a;
+  --surface-2: #171f1d;
+  --foreground: #f7f8f5;
+  --muted: #9aa5a0;
+  --border: #232b28;
+  --pitch: #22c55e;
+  --pitch-dark: #16a34a;
+  --lime: #bef264;
+  --hero-image-opacity: 0.42;
 }
 
 @theme inline {
@@ -62,6 +92,10 @@ body {
 }
 
 /* Utilities */
+.hero-media {
+  opacity: var(--hero-image-opacity);
+}
+
 .eyebrow {
   text-transform: uppercase;
   letter-spacing: 0.18em;

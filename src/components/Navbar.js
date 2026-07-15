@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
 import Logo from "./Logo";
+import ThemeToggle from "./ThemeToggle";
 import { useCart } from "@/context/CartContext";
 
 const links = [
@@ -46,6 +47,8 @@ export default function Navbar() {
         </ul>
 
         <div className="flex items-center gap-2">
+          <ThemeToggle />
+
           <button
             onClick={toggleDrawer}
             aria-label="Open cart"

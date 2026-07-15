@@ -9,7 +9,7 @@ export default function Home() {
   return (
     <div className="flex flex-col">
       {/* ---------- HERO ---------- */}
-      <section className="relative overflow-hidden bg-ink text-white">
+      <section className="relative overflow-hidden bg-background text-foreground">
         <div className="absolute inset-0">
           <Image
             src="/products/football-hero.jpg"
@@ -17,10 +17,10 @@ export default function Home() {
             fill
             priority
             sizes="100vw"
-            className="object-cover opacity-40"
+            className="hero-media object-cover"
           />
-          <div className="absolute inset-0 bg-linear-to-r from-ink via-ink/85 to-ink/30" />
-          <div className="absolute inset-0 bg-linear-to-t from-ink to-transparent" />
+          <div className="absolute inset-0 bg-linear-to-r from-background via-background/85 to-background/30" />
+          <div className="absolute inset-0 bg-linear-to-t from-background to-transparent" />
         </div>
 
         <div className="relative mx-auto flex min-h-[86vh] max-w-7xl flex-col justify-center px-4 py-24 sm:px-6 lg:px-8">
@@ -29,7 +29,7 @@ export default function Home() {
             Gear that keeps up with your{" "}
             <span className="text-pitch">game.</span>
           </h1>
-          <p className="mt-6 max-w-xl text-lg leading-8 text-white/75">
+          <p className="mt-6 max-w-xl text-lg leading-8 text-muted">
             High-quality, customized gear for players at all levels — football,
             GK gloves, bags, socks and more. Built to fit your style, your
             preferences, your level of play.
@@ -47,7 +47,7 @@ export default function Home() {
             </Link>
             <Link
               href="/about"
-              className="inline-flex h-12 items-center rounded-full border border-white/25 px-7 font-semibold text-white transition-colors hover:border-white hover:bg-white/10"
+              className="inline-flex h-12 items-center rounded-full border border-border px-7 font-semibold text-foreground transition-colors hover:border-pitch hover:bg-foreground/5"
             >
               Our Story
             </Link>
@@ -61,7 +61,7 @@ export default function Home() {
             ].map(([n, l]) => (
               <div key={l} className="flex items-baseline gap-2">
                 <span className="text-2xl font-extrabold text-pitch">{n}</span>
-                <span className="text-white/70">{l}</span>
+                <span className="text-muted">{l}</span>
               </div>
             ))}
           </div>
