@@ -1,13 +1,45 @@
 import Image from "next/image";
 import Link from "next/link";
+import { cookies } from "next/headers";
+import { HydrationBoundary, dehydrate } from "@tanstack/react-query";
+import { createClient } from "@/utils/supabase/server";
+import { fetchCategories, fetchCategoryCounts, fetchFeaturedProducts } from "@/lib/queries";
+import { getQueryClient } from "@/lib/get-query-client";
+import { SITE_URL } from "@/lib/site";
 import CategorySection from "@/components/home/CategorySection";
 import FeaturedSection from "@/components/home/FeaturedSection";
+import JsonLd from "@/components/seo/JsonLd";
+import { organizationJsonLd, websiteJsonLd } from "@/lib/jsonld";
 
 const brandWords = ["Football", "Goalkeeping", "Uniforms", "Training", "Academy Kits", "Match Ready"];
 
-export default function Home() {
+export const metadata = {
+  alternates: { canonical: SITE_URL },
+};
+
+export default async function Home() {
+  const supabase = createClient(await cookies());
+  const queryClient = getQueryClient();
+
+  await Promise.all([
+    queryClient.prefetchQuery({
+      queryKey: ["categories"],
+      queryFn: () => fetchCategories(supabase),
+    }),
+    queryClient.prefetchQuery({
+      queryKey: ["categoryCounts"],
+      queryFn: () => fetchCategoryCounts(supabase),
+    }),
+    queryClient.prefetchQuery({
+      queryKey: ["featuredProducts", 4],
+      queryFn: () => fetchFeaturedProducts(supabase, 4),
+    }),
+  ]);
+
   return (
     <div className="flex flex-col">
+      <JsonLd data={organizationJsonLd()} />
+      <JsonLd data={websiteJsonLd()} />
       {/* ---------- HERO ---------- */}
       <section className="relative overflow-hidden bg-background text-foreground">
         {/* soft brand glow for depth (theme-safe in both modes) */}
@@ -90,11 +122,14 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ---------- CATEGORIES ---------- */}
-      <CategorySection />
+      {/* Server-prefetched cache → these render with real HTML for crawlers */}
+      <HydrationBoundary state={dehydrate(queryClient)}>
+        {/* ---------- CATEGORIES ---------- */}
+        <CategorySection />
 
-      {/* ---------- FEATURED PRODUCTS ---------- */}
-      <FeaturedSection />
+        {/* ---------- FEATURED PRODUCTS ---------- */}
+        <FeaturedSection />
+      </HydrationBoundary>
 
       {/* ---------- CTA ---------- */}
       <section className="mx-auto w-full max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
