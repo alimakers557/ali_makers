@@ -10,60 +10,68 @@ export default function Home() {
     <div className="flex flex-col">
       {/* ---------- HERO ---------- */}
       <section className="relative overflow-hidden bg-background text-foreground">
-        <div className="absolute inset-0">
-          <Image
-            src="/products/football-hero.jpg"
-            alt=""
-            fill
-            priority
-            sizes="100vw"
-            className="hero-media object-cover"
-          />
-          <div className="absolute inset-0 bg-linear-to-r from-background via-background/85 to-background/30" />
-          <div className="absolute inset-0 bg-linear-to-t from-background to-transparent" />
-        </div>
+        {/* soft brand glow for depth (theme-safe in both modes) */}
+        <div className="pointer-events-none absolute -right-32 -top-32 h-96 w-96 rounded-full bg-pitch/15 blur-3xl" />
+        <div className="pointer-events-none absolute -bottom-32 -left-32 h-96 w-96 rounded-full bg-lime/10 blur-3xl" />
 
-        <div className="relative mx-auto flex min-h-[86vh] max-w-7xl flex-col justify-center px-4 py-24 sm:px-6 lg:px-8">
-          <span className="eyebrow text-pitch">Your one-stop shop for all things football</span>
-          <h1 className="mt-4 max-w-3xl text-5xl font-extrabold leading-[1.05] tracking-tight sm:text-6xl lg:text-7xl">
-            Gear that keeps up with your{" "}
-            <span className="text-pitch">game.</span>
-          </h1>
-          <p className="mt-6 max-w-xl text-lg leading-8 text-muted">
-            High-quality, customized gear for players at all levels — football,
-            GK gloves, bags, socks and more. Built to fit your style, your
-            preferences, your level of play.
-          </p>
+        <div className="relative mx-auto grid max-w-7xl grid-cols-1 items-center gap-14 px-4 py-24 sm:px-6 lg:min-h-[86vh] lg:grid-cols-[1.15fr_1fr] lg:gap-20 lg:px-8">
+          {/* copy */}
+          <div>
+            <span className="eyebrow text-pitch">Your one-stop shop for all things football</span>
+            <h1 className="mt-4 text-4xl font-extrabold leading-[1.05] tracking-tight sm:text-5xl lg:text-6xl">
+              Gear that keeps up with your{" "}
+              <span className="text-pitch">game.</span>
+            </h1>
+            <p className="mt-6 max-w-xl text-lg leading-8 text-muted">
+              High-quality, customized gear for players at all levels — football,
+              GK gloves, bags, socks and more. Built to fit your style, your
+              preferences, your level of play.
+            </p>
 
-          <div className="mt-9 flex flex-wrap gap-3">
-            <Link
-              href="/products"
-              className="inline-flex h-12 items-center gap-2 rounded-full bg-pitch px-7 font-semibold text-ink transition-transform hover:scale-[1.03]"
-            >
-              Shop Products
-              <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2.2">
-                <path d="M5 12h14M13 6l6 6-6 6" strokeLinecap="round" strokeLinejoin="round" />
-              </svg>
-            </Link>
-            <Link
-              href="/about"
-              className="inline-flex h-12 items-center rounded-full border border-border px-7 font-semibold text-foreground transition-colors hover:border-pitch hover:bg-foreground/5"
-            >
-              Our Story
-            </Link>
+            <div className="mt-9 flex flex-wrap gap-3">
+              <Link
+                href="/products"
+                className="inline-flex h-12 items-center gap-2 rounded-full bg-pitch px-7 font-semibold text-ink transition-transform hover:scale-[1.03]"
+              >
+                Shop Products
+                <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2.2">
+                  <path d="M5 12h14M13 6l6 6-6 6" strokeLinecap="round" strokeLinejoin="round" />
+                </svg>
+              </Link>
+              <Link
+                href="/about"
+                className="inline-flex h-12 items-center rounded-full border border-border px-7 font-semibold text-foreground transition-colors hover:border-pitch hover:bg-foreground/5"
+              >
+                Our Story
+              </Link>
+            </div>
+
+            <div className="mt-12 flex flex-wrap gap-x-10 gap-y-4 text-sm">
+              {[
+                ["4", "Categories"],
+                ["20+", "Products"],
+                ["100%", "Player-tested"],
+              ].map(([n, l]) => (
+                <div key={l} className="flex items-baseline gap-2">
+                  <span className="text-2xl font-extrabold text-pitch">{n}</span>
+                  <span className="text-muted">{l}</span>
+                </div>
+              ))}
+            </div>
           </div>
 
-          <div className="mt-14 flex flex-wrap gap-x-10 gap-y-4 text-sm">
-            {[
-              ["4", "Categories"],
-              ["20+", "Products"],
-              ["100%", "Player-tested"],
-            ].map(([n, l]) => (
-              <div key={l} className="flex items-baseline gap-2">
-                <span className="text-2xl font-extrabold text-pitch">{n}</span>
-                <span className="text-muted">{l}</span>
-              </div>
-            ))}
+          {/* hero image */}
+          <div className="relative mx-auto w-full max-w-sm sm:max-w-md">
+            <div className="relative aspect-4/5 overflow-hidden rounded-3xl border border-border shadow-2xl">
+              <Image
+                src="/products/gloves-strike-blue.jpg"
+                alt="An Ali Makers goalkeeping glove held up on the pitch"
+                fill
+                priority
+                sizes="(max-width: 1024px) 90vw, 40vw"
+                className="object-cover"
+              />
+            </div>
           </div>
         </div>
       </section>
