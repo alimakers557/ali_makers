@@ -1,10 +1,12 @@
 import Image from "next/image";
 import Link from "next/link";
+import { SITE_URL } from "@/lib/site";
 
 export const metadata = {
   title: "About",
   description:
     "Ali Makers is your one-stop shop for all things football — high-quality, customized gear for players at all levels.",
+  alternates: { canonical: `${SITE_URL}/about` },
 };
 
 const tags = ["Sport & recreation", "Wholesale & supply shop", "Apparel & clothing"];

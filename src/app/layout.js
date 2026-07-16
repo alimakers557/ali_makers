@@ -5,6 +5,7 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import CartDrawer from "@/components/CartDrawer";
 import FloatingWhatsApp from "@/components/FloatingWhatsApp";
+import { SITE_URL, SITE_NAME } from "@/lib/site";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -29,18 +30,60 @@ export const viewport = {
 };
 
 export const metadata = {
+  metadataBase: new URL(SITE_URL),
   title: {
     default: "Ali Makers — Football & Sports Gear",
     template: "%s · Ali Makers",
   },
   description:
     "Ali Makers is your one-stop shop for all things football — high-quality, customized gear for players at all levels. Football, GK gloves, bags, socks and more. Sport & recreation, wholesale & supply, apparel & clothing.",
+  applicationName: SITE_NAME,
+  keywords: [
+    "football",
+    "goalkeeping gloves",
+    "GK gloves",
+    "sports uniform",
+    "training equipment",
+    "custom football kits",
+    "Sialkot",
+    "Pakistan",
+    "Ali Makers",
+  ],
   icons: {
     icon: "/logo.jpeg",
     shortcut: "/logo.jpeg",
     apple: "/logo.jpeg",
   },
+  // Google Search Console "HTML tag" verification. Set GOOGLE_SITE_VERIFICATION
+  // in the Vercel env vars to the token Google gives you — no DNS record needed.
+  // (Not a secret; it renders into public HTML by design.)
+  ...(process.env.GOOGLE_SITE_VERIFICATION
+    ? { verification: { google: process.env.GOOGLE_SITE_VERIFICATION } }
+    : {}),
+  // Explicitly invite indexing + rich previews (incl. AI/rich results surfaces)
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
+  },
   openGraph: {
+    type: "website",
+    locale: "en_US",
+    url: SITE_URL,
+    siteName: SITE_NAME,
+    title: "Ali Makers — Football & Sports Gear",
+    description:
+      "Your one-stop shop for all things football — high-quality, customized gear for players at all levels.",
+    images: ["/logo.jpeg"],
+  },
+  twitter: {
+    card: "summary_large_image",
     title: "Ali Makers — Football & Sports Gear",
     description:
       "Your one-stop shop for all things football — high-quality, customized gear for players at all levels.",
