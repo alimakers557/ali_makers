@@ -21,12 +21,14 @@ export default async function Home() {
   const supabase = createClient(await cookies());
   const queryClient = getQueryClient();
 
-  await Promise.all([
-    queryClient.prefetchQuery({
+  // fetchQuery (not prefetchQuery) for the two we need real values from —
+  // the hero stats are derived from these so they can never go stale.
+  const [categories, counts] = await Promise.all([
+    queryClient.fetchQuery({
       queryKey: ["categories"],
       queryFn: () => fetchCategories(supabase),
     }),
-    queryClient.prefetchQuery({
+    queryClient.fetchQuery({
       queryKey: ["categoryCounts"],
       queryFn: () => fetchCategoryCounts(supabase),
     }),
@@ -35,6 +37,9 @@ export default async function Home() {
       queryFn: () => fetchFeaturedProducts(supabase, 4),
     }),
   ]);
+
+  const categoryCount = categories?.length ?? 0;
+  const productCount = Object.values(counts || {}).reduce((n, c) => n + c, 0);
 
   return (
     <div className="flex flex-col">
@@ -80,8 +85,8 @@ export default async function Home() {
 
             <div className="mt-12 flex flex-wrap gap-x-10 gap-y-4 text-sm">
               {[
-                ["4", "Categories"],
-                ["20+", "Products"],
+                [String(categoryCount), categoryCount === 1 ? "Category" : "Categories"],
+                [String(productCount), productCount === 1 ? "Product" : "Products"],
                 ["100%", "Player-tested"],
               ].map(([n, l]) => (
                 <div key={l} className="flex items-baseline gap-2">

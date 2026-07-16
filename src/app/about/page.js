@@ -1,5 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
+import { cookies } from "next/headers";
+import { createClient } from "@/utils/supabase/server";
+import { fetchCategories } from "@/lib/queries";
 import { SITE_URL } from "@/lib/site";
 
 export const metadata = {
@@ -29,7 +32,17 @@ const values = [
   },
 ];
 
-export default function AboutPage() {
+export default async function AboutPage() {
+  // Real category count, so the stat can't drift when the admin adds one.
+  let categoryCount = 0;
+  try {
+    const supabase = createClient(await cookies());
+    const categories = await fetchCategories(supabase);
+    categoryCount = categories.length;
+  } catch {
+    // Stat degrades gracefully rather than breaking the page.
+  }
+
   return (
     <div>
       {/* hero */}
@@ -124,7 +137,7 @@ export default function AboutPage() {
           {[
             ["5k+", "Players kitted"],
             ["120+", "Clubs & academies"],
-            ["4", "Product categories"],
+            [String(categoryCount), categoryCount === 1 ? "Product category" : "Product categories"],
           ].map(([n, l]) => (
             <div key={l} className="rounded-2xl border border-border bg-surface p-6 text-center">
               <div className="text-3xl font-extrabold text-pitch">{n}</div>
