@@ -1,8 +1,5 @@
 import Image from "next/image";
 import Link from "next/link";
-import { cookies } from "next/headers";
-import { createClient } from "@/utils/supabase/server";
-import { fetchCategories } from "@/lib/queries";
 import { SITE_URL } from "@/lib/site";
 
 export const metadata = {
@@ -32,17 +29,7 @@ const values = [
   },
 ];
 
-export default async function AboutPage() {
-  // Real category count, so the stat can't drift when the admin adds one.
-  let categoryCount = 0;
-  try {
-    const supabase = createClient(await cookies());
-    const categories = await fetchCategories(supabase);
-    categoryCount = categories.length;
-  } catch {
-    // Stat degrades gracefully rather than breaking the page.
-  }
-
+export default function AboutPage() {
   return (
     <div>
       {/* hero */}
@@ -54,7 +41,7 @@ export default async function AboutPage() {
         <div className="relative mx-auto max-w-7xl px-4 py-24 sm:px-6 lg:px-8">
           <span className="eyebrow text-pitch">Our story</span>
           <h1 className="mt-4 max-w-3xl text-4xl font-extrabold leading-tight tracking-tight sm:text-6xl">
-            Your one-stop shop for all things football.
+            Your one-stop shop for all football accessories.
           </h1>
           <p className="mt-6 max-w-2xl text-lg text-muted">
             We&apos;re dedicated to providing high-quality, customized gear for players
@@ -133,11 +120,12 @@ export default async function AboutPage() {
 
       {/* stats + CTA */}
       <section className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 gap-6 sm:grid-cols-3">
+        <div className="grid grid-cols-2 gap-6 lg:grid-cols-4">
           {[
-            ["5k+", "Players kitted"],
-            ["120+", "Clubs & academies"],
-            [String(categoryCount), categoryCount === 1 ? "Product category" : "Product categories"],
+            ["50+", "Global export countries"],
+            ["50K+", "Gloves manufactured annually"],
+            ["10", "Sample production days"],
+            ["100%", "Custom branding & OEM"],
           ].map(([n, l]) => (
             <div key={l} className="rounded-2xl border border-border bg-surface p-6 text-center">
               <div className="text-3xl font-extrabold text-pitch">{n}</div>
