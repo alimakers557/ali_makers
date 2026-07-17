@@ -1,4 +1,3 @@
-import Image from "next/image";
 import Link from "next/link";
 import { cookies } from "next/headers";
 import { HydrationBoundary, dehydrate } from "@tanstack/react-query";
@@ -97,17 +96,23 @@ export default async function Home() {
             </div>
           </div>
 
-          {/* hero image */}
+          {/* hero video (9:16 vertical, centre-cropped into the 4/5 frame) */}
           <div className="relative mx-auto w-full max-w-sm sm:max-w-md">
-            <div className="relative aspect-4/5 overflow-hidden rounded-3xl border border-border shadow-2xl">
-              <Image
-                src="/products/gloves-strike-blue.jpg"
-                alt="An Ali Makers goalkeeping glove held up on the pitch"
-                fill
-                priority
-                sizes="(max-width: 1024px) 90vw, 40vw"
-                className="object-cover"
-              />
+            <div className="relative aspect-4/5 overflow-hidden rounded-3xl border border-border bg-surface-2 shadow-2xl">
+              <video
+                autoPlay
+                muted
+                loop
+                playsInline
+                preload="metadata"
+                // Poster paints instantly while the video loads, so the hero is
+                // never blank — and it's what shows if autoplay is blocked.
+                poster="/products/gloves-strike-blue.jpg"
+                aria-label="Ali Makers football gear in action"
+                className="absolute inset-0 h-full w-full object-cover"
+              >
+                <source src="/hero-section.mp4" type="video/mp4" />
+              </video>
             </div>
           </div>
         </div>
