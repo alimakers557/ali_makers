@@ -3,25 +3,21 @@
 import { useSyncExternalStore } from "react";
 
 // Reads the active theme from external browser state (the <html data-theme>
-// attribute set by the toggle / init script, falling back to the OS setting).
-// useSyncExternalStore keeps this hydration-safe without a setState-in-effect.
+// attribute set by the toggle / init script). Default is light; dark is opt-in,
+// so the OS setting is intentionally ignored. useSyncExternalStore keeps this
+// hydration-safe without a setState-in-effect.
 
 function subscribe(callback) {
-  const mq = window.matchMedia("(prefers-color-scheme: dark)");
-  mq.addEventListener("change", callback);
   window.addEventListener("themechange", callback);
   window.addEventListener("storage", callback);
   return () => {
-    mq.removeEventListener("change", callback);
     window.removeEventListener("themechange", callback);
     window.removeEventListener("storage", callback);
   };
 }
 
 function getSnapshot() {
-  const attr = document.documentElement.getAttribute("data-theme");
-  if (attr === "light" || attr === "dark") return attr;
-  return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  return document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light";
 }
 
 function getServerSnapshot() {

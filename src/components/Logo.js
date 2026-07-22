@@ -18,8 +18,8 @@ export default function Logo({ compact = false }) {
       {!compact && (
         <span className="hidden flex-col leading-none sm:flex">
           <span className="text-[15px] font-extrabold tracking-tight">ALI MAKERS</span>
-          <span className="text-[10px] font-medium uppercase tracking-[0.22em] text-muted">
-            Sports Gear
+          <span className="text-[9px] font-medium uppercase tracking-[0.14em] text-muted">
+            Your Football Source
           </span>
         </span>
       )}

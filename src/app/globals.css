@@ -6,9 +6,10 @@
 */
 
 /*
-  Theme resolution order:
-   1. Explicit choice via the toggle  → [data-theme="light"] / [data-theme="dark"] on <html> (wins)
-   2. No choice yet                    → follows the OS via prefers-color-scheme
+  Theme resolution:
+   - Default is LIGHT for everyone, regardless of OS setting (client preference).
+   - Dark is opt-in only, via the toggle → [data-theme="dark"] on <html>.
+   - System prefers-color-scheme is intentionally NOT used to auto-switch.
   color-scheme also flips so native UI (scrollbars, <select> menus, number
   spinners, autofill) matches the active mode.
 */
@@ -16,7 +17,7 @@
 :root {
   color-scheme: light;
 
-  /* Light mode */
+  /* Light mode (default) */
   --background: #f7f8f5;   /* off-white */
   --surface: #ffffff;
   --surface-2: #f1f3ee;
@@ -34,23 +35,7 @@
   --hero-image-opacity: 0.28;
 }
 
-/* Dark tokens, shared by system-dark and the explicit dark choice */
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    color-scheme: dark;
-    --background: #0b0f0d;
-    --surface: #12181a;
-    --surface-2: #171f1d;
-    --foreground: #f7f8f5;
-    --muted: #9aa5a0;
-    --border: #232b28;
-    --pitch: #22c55e;
-    --pitch-dark: #16a34a;
-    --lime: #bef264;
-    --hero-image-opacity: 0.42;
-  }
-}
-
+/* Dark mode — only when the visitor explicitly toggles it */
 :root[data-theme="dark"] {
   color-scheme: dark;
   --background: #0b0f0d;
