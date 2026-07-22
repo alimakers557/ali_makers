@@ -22,11 +22,9 @@ const geistMono = Geist_Mono({
 const themeInitScript = `(function(){try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark'){document.documentElement.setAttribute('data-theme',t);}}catch(e){}})();`;
 
 export const viewport = {
-  // Mobile browser UI bar matches the active light/dark surface.
-  themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#f7f8f5" },
-    { media: "(prefers-color-scheme: dark)", color: "#0b0f0d" },
-  ],
+  // Site defaults to light regardless of OS, so the mobile browser bar is the
+  // light surface. (Static meta can't follow the JS-only dark toggle.)
+  themeColor: "#f7f8f5",
 };
 
 export const metadata = {
@@ -50,9 +48,9 @@ export const metadata = {
     "Ali Makers",
   ],
   icons: {
-    icon: "/logo.jpeg",
-    shortcut: "/logo.jpeg",
-    apple: "/logo.jpeg",
+    icon: "/icon.png",
+    shortcut: "/icon.png",
+    apple: "/icon.png",
   },
   // Google Search Console "HTML tag" verification. Set GOOGLE_SITE_VERIFICATION
   // in the Vercel env vars to the token Google gives you — no DNS record needed.
@@ -80,14 +78,14 @@ export const metadata = {
     title: "Ali Makers — Football & Sports Gear",
     description:
       "Your one-stop shop for all things football — high-quality, customized gear for players at all levels.",
-    images: ["/logo.jpeg"],
+    images: ["/og.png"],
   },
   twitter: {
     card: "summary_large_image",
     title: "Ali Makers — Football & Sports Gear",
     description:
       "Your one-stop shop for all things football — high-quality, customized gear for players at all levels.",
-    images: ["/logo.jpeg"],
+    images: ["/og.png"],
   },
 };
 

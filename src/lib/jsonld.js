@@ -5,7 +5,7 @@
 import { SITE_URL, SITE_NAME, SITE_DESCRIPTION, BUSINESS, SOCIALS } from "@/lib/site";
 
 function absoluteImage(src) {
-  if (!src) return `${SITE_URL}/logo.jpeg`;
+  if (!src) return `${SITE_URL}/og.png`;
   return src.startsWith("http") ? src : `${SITE_URL}${src}`;
 }
 

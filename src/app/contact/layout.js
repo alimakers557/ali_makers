@@ -14,7 +14,7 @@ export const metadata = {
     siteName: SITE_NAME,
     title: "Contact · Ali Makers",
     description: `Get in touch with ${SITE_NAME} in ${BUSINESS.city}, Pakistan. Bulk and custom team orders welcome.`,
-    images: [`${SITE_URL}/logo.jpeg`],
+    images: [`${SITE_URL}/og.png`],
   },
 };
 
