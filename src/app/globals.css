@@ -81,6 +81,11 @@ body {
   opacity: var(--hero-image-opacity);
 }
 
+/* Brand mark is black line-art — flip it to white in dark mode */
+:root[data-theme="dark"] .logo-mark {
+  filter: invert(1);
+}
+
 .eyebrow {
   text-transform: uppercase;
   letter-spacing: 0.18em;

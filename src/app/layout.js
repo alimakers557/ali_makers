@@ -48,9 +48,9 @@ export const metadata = {
     "Ali Makers",
   ],
   icons: {
-    icon: "/logo.jpeg",
-    shortcut: "/logo.jpeg",
-    apple: "/logo.jpeg",
+    icon: "/icon.png",
+    shortcut: "/icon.png",
+    apple: "/icon.png",
   },
   // Google Search Console "HTML tag" verification. Set GOOGLE_SITE_VERIFICATION
   // in the Vercel env vars to the token Google gives you — no DNS record needed.
@@ -78,14 +78,14 @@ export const metadata = {
     title: "Ali Makers — Football & Sports Gear",
     description:
       "Your one-stop shop for all things football — high-quality, customized gear for players at all levels.",
-    images: ["/logo.jpeg"],
+    images: ["/og.png"],
   },
   twitter: {
     card: "summary_large_image",
     title: "Ali Makers — Football & Sports Gear",
     description:
       "Your one-stop shop for all things football — high-quality, customized gear for players at all levels.",
-    images: ["/logo.jpeg"],
+    images: ["/og.png"],
   },
 };
 

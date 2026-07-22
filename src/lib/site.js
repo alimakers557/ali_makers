@@ -20,7 +20,7 @@ export const BUSINESS = {
   region: "Punjab",
   country: "PK",
   hours: "Mo-Sa 09:00-17:00",
-  logo: `${SITE_URL}/logo.jpeg`,
+  logo: `${SITE_URL}/icon.png`,
 };
 
 export const SOCIALS = [

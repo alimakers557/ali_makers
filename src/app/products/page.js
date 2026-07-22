@@ -20,7 +20,7 @@ export const metadata = {
     title: "Products · Ali Makers",
     description:
       "Browse Ali Makers categories: football, goalkeeping gloves, sports uniforms and practice items.",
-    images: [`${SITE_URL}/logo.jpeg`],
+    images: [`${SITE_URL}/og.png`],
   },
 };
 
