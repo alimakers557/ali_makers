@@ -30,7 +30,7 @@ export const viewport = {
 export const metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "Ali Makers — Football & Sports Gear",
+    default: "Ali Makers — Your Football Source",
     template: "%s · Ali Makers",
   },
   description:
@@ -75,14 +75,14 @@ export const metadata = {
     locale: "en_US",
     url: SITE_URL,
     siteName: SITE_NAME,
-    title: "Ali Makers — Football & Sports Gear",
+    title: "Ali Makers — Your Football Source",
     description:
       "Your one-stop shop for all things football — high-quality, customized gear for players at all levels.",
     images: ["/og.png"],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Ali Makers — Football & Sports Gear",
+    title: "Ali Makers — Your Football Source",
     description:
       "Your one-stop shop for all things football — high-quality, customized gear for players at all levels.",
     images: ["/og.png"],
