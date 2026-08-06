@@ -7,6 +7,7 @@ import AdminShell from "@/components/admin/AdminShell";
 import OverviewTab from "@/components/admin/OverviewTab";
 import CategoriesTab from "@/components/admin/CategoriesTab";
 import ProductsTab from "@/components/admin/ProductsTab";
+import BlogTab from "@/components/admin/BlogTab";
 import SettingsTab from "@/components/admin/SettingsTab";
 
 export default function AdminPage() {
@@ -26,6 +27,7 @@ export default function AdminPage() {
       {tab === "overview" && <OverviewTab onNavigate={setTab} />}
       {tab === "categories" && <CategoriesTab />}
       {tab === "products" && <ProductsTab />}
+      {tab === "blog" && <BlogTab />}
       {tab === "settings" && <SettingsTab />}
     </AdminShell>
   );

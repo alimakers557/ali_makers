@@ -71,6 +71,14 @@ export default async function Footer() {
                 All Products
               </Link>
             </li>
+            <li>
+              <Link
+                href="/blog"
+                className="text-foreground/80 hover:text-pitch"
+              >
+                Blog
+              </Link>
+            </li>
           </ul>
         </div>
 

@@ -97,6 +97,23 @@ export function breadcrumbJsonLd(items) {
   };
 }
 
+export function blogPostingJsonLd(post) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "@id": `${SITE_URL}/blog/${post.slug}#post`,
+    headline: post.title,
+    description: post.excerpt || undefined,
+    image: [absoluteImage(post.coverImage)],
+    url: `${SITE_URL}/blog/${post.slug}`,
+    datePublished: post.publishedAt || undefined,
+    dateModified: post.updatedAt || post.publishedAt || undefined,
+    author: { "@type": "Organization", name: SITE_NAME, url: SITE_URL },
+    publisher: { "@id": `${SITE_URL}/#business` },
+    mainEntityOfPage: { "@type": "WebPage", "@id": `${SITE_URL}/blog/${post.slug}` },
+  };
+}
+
 export function itemListJsonLd(products) {
   return {
     "@context": "https://schema.org",
