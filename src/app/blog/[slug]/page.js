@@ -44,13 +44,9 @@ export async function generateMetadata({ params }) {
       },
       twitter: { card: "summary_large_image", title: post.title, description: post.excerpt || undefined, images: [image] },
     };
-  } catch (err) {
+  } catch {
     // A metadata failure must never 500 the whole route — fall back to a title.
-    // TEMP diagnostic: surface the real error in a meta tag so we can read it.
-    return {
-      title: SITE_NAME,
-      other: { "x-meta-error": String(err?.message || err).slice(0, 300) },
-    };
+    return { title: SITE_NAME };
   }
 }
 
