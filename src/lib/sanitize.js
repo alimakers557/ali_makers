@@ -5,6 +5,15 @@ import sanitizeHtml from "sanitize-html";
 // stored XSS — no <script>, no event handlers, no javascript: URLs.
 export function sanitizeBlogHtml(html) {
   if (!html) return "";
+  try {
+    return runSanitize(html);
+  } catch {
+    // Never let a sanitiser hiccup take down the whole post page.
+    return "";
+  }
+}
+
+function runSanitize(html) {
   return sanitizeHtml(html, {
     allowedTags: [
       "p", "br", "hr",
