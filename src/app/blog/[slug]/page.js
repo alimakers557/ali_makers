@@ -64,7 +64,7 @@ export default async function BlogPostPage({ params }) {
   const post = await fetchPublishedPostBySlug(createStaticClient(), slug);
   if (!post) notFound();
 
-  const safeHtml = sanitizeBlogHtml(post.content);
+  const safeHtml = await sanitizeBlogHtml(post.content);
 
   return (
     <article className="mx-auto w-full max-w-3xl px-4 py-14 sm:px-6 lg:px-8">
