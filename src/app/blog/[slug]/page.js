@@ -22,27 +22,36 @@ export async function generateStaticParams() {
 
 export async function generateMetadata({ params }) {
   const { slug } = await params;
-  const post = await fetchPublishedPostBySlug(createStaticClient(), slug);
-  if (!post) return { title: "Post not found" };
+  try {
+    const post = await fetchPublishedPostBySlug(createStaticClient(), slug);
+    if (!post) return { title: "Post not found" };
 
-  const url = `${SITE_URL}/blog/${slug}`;
-  const image = post.coverImage?.startsWith("http") ? post.coverImage : `${SITE_URL}${post.coverImage}`;
+    const url = `${SITE_URL}/blog/${slug}`;
+    const image = post.coverImage?.startsWith("http") ? post.coverImage : `${SITE_URL}${post.coverImage}`;
 
-  return {
-    title: post.title,
-    description: post.excerpt || undefined,
-    alternates: { canonical: url },
-    openGraph: {
-      type: "article",
-      url,
-      siteName: SITE_NAME,
+    return {
       title: post.title,
       description: post.excerpt || undefined,
-      images: [image],
-      publishedTime: post.publishedAt || undefined,
-    },
-    twitter: { card: "summary_large_image", title: post.title, description: post.excerpt || undefined, images: [image] },
-  };
+      alternates: { canonical: url },
+      openGraph: {
+        type: "article",
+        url,
+        siteName: SITE_NAME,
+        title: post.title,
+        description: post.excerpt || undefined,
+        images: [image],
+        publishedTime: post.publishedAt || undefined,
+      },
+      twitter: { card: "summary_large_image", title: post.title, description: post.excerpt || undefined, images: [image] },
+    };
+  } catch (err) {
+    // A metadata failure must never 500 the whole route — fall back to a title.
+    // TEMP diagnostic: surface the real error in a meta tag so we can read it.
+    return {
+      title: SITE_NAME,
+      other: { "x-meta-error": String(err?.message || err).slice(0, 300) },
+    };
+  }
 }
 
 function fmtDate(d) {
